@@ -2,17 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\IncidenciaResource;
 use App\Models\Incidencia;
 use Illuminate\Http\Request;
 
-class IncidenciasController extends Controller
+class IncidenciaController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        //Obtenemos todos los datos
+        $incidencias = Incidencia::all();
+        //Devolvemos convirtiendo en una coleccion 
+        return IncidenciaResource::collection($incidencias);
     }
 
     /**

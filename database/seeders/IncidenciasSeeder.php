@@ -14,7 +14,17 @@ class IncidenciasSeeder extends Seeder
     public function run(): void
     {
         //
-        Incidencia::created(['Protector averiado', 'Pues no funciona el proyector', 'Abierta']);
-        Incidencia::created(['Ventana rota', 'Los niños rompieron una ventana', 'Cerrada']);
+        // Creamos las incidencias de prueba
+        Incidencia::create([
+            'titulo' => 'Protector averiado',
+            'descripcion' => 'Pues no funciona el proyector',
+            'estado' => 'Abierta'
+        ]);
+
+        Incidencia::create([
+            'titulo' => 'Ventana rota',
+            'descripcion' => 'Los niños rompieron una ventana',
+            'estado' => 'Cerrada'
+        ]);
     }
 }

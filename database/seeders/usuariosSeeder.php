@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class usuariosSeeder extends Seeder
 {
@@ -14,7 +14,17 @@ class usuariosSeeder extends Seeder
     public function run(): void
     {
         //Creamos alumnos de prueba
-        User::created(['alumno', 'alumno@example.com', 'Password123' , 'socio']);
-        User::created(['gestor', 'gestor@example.es', 'Passsw0rd123!' , 'gestor']);
+        User::create([
+            'name' => 'alumno',
+            'email' => 'alumno@example.com',
+            'password' => Hash::make('Password123'),
+            'rol' => 'socio'
+        ]);
+        User::create([
+            'name' => 'gestor',
+            'email' =>  'gestor@example.es',
+            'password' => Hash::make('Password123'),
+            'rol' => 'gestor'
+        ]);
     }
 }

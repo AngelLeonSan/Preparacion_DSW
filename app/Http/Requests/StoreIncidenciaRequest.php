@@ -24,7 +24,7 @@ class StoreIncidenciaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'titulo' => ['required'],
+            'titulo' => ['required', 'max:120'],
             'descripcion' => ['required', 'max:120'],
             'estado' => ['required', 'in:abierta,cerrado']
         ];

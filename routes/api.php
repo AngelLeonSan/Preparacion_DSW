@@ -16,4 +16,7 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth:sanctum');
 
-Route::get('/incidencias', [IncidenciaController::class, 'index'])->middleware('auth:sanctum');
+Route::group(['middleware' => ['auth:sanctum']], function () {
+    //Una unica ruta para incidencias
+    Route::apiResource('incidencias', IncidenciaController::class);
+    });

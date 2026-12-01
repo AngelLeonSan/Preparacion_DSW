@@ -5,6 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Resources\IncidenciaResource;
 use App\Models\Incidencia;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreIncidenciaRequest;
+use App\Http\Requests\UpdateIncidenciaRequest;
+use App\Http\Requests\DeleteIncidenciaRequest;
+
+
 
 class IncidenciaController extends Controller
 {
@@ -28,11 +33,17 @@ class IncidenciaController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Lo primero es pasarle el Request que nos llega a la clase StoreIncidenciaRequest 
+     * para que haga la validacion de los datos
      */
-    public function store(Request $request)
+    public function store(StoreIncidenciaRequest $request)
     {
-        //
+        //Devolvemos el Resource de la incidencia que se ha creado,
+        //pasandole los datos validados del Request
+        return new IncidenciaResource(
+            Incidencia::create(
+                //Aqui es donde decimos que solo traiga los datos validaos
+                $request->validated()));
     }
 
     /**
@@ -40,7 +51,8 @@ class IncidenciaController extends Controller
      */
     public function show(Incidencia $incidencia)
     {
-        //
+        //Aqui solo devolvemos el Resource de la incidencia que nos pasan
+        return new IncidenciaResource($incidencia);
     }
 
     /**
@@ -52,18 +64,29 @@ class IncidenciaController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Lo primero es pasarle el Request que nos llega a la clase UpdateIncidenciaRequest 
+     * para que haga la validacion de los datos
      */
-    public function update(Request $request, Incidencia $incidencia)
+    public function update(UpdateIncidenciaRequest $request, Incidencia $incidencia)
     {
-        //
+        //Lo primero que hacemos es actualizar la incidencia,
+        //pasandole los datos validados del Request
+        $incidencia->update(($request->validated()));
+        //Devolvemos el Resource de la incidencia que se ha actualizado
+        //pasandole la incidencia que nos llega
+        return new IncidenciaResource($incidencia);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Incidencia $incidencia)
+    public function destroy(DeleteIncidenciaRequest $request, Incidencia $incidencia)
     {
-        //
+        //Lo primero que hacemos es eliminar la incidencia
+        $incidencia->delete();
+        ///En este caso lo queharemos sera devolver un mensaje JSON de confirmacion
+        return response()->json([
+            'message' => 'Incidencia eliminada correctamente'
+        ], 200);
     }
 }
